@@ -9,7 +9,7 @@
 ### API
 
 Code sample:
-`
+``` cpp
     #include "TTSManager.h"
     
     using namespace htstts;
@@ -32,10 +32,10 @@ Code sample:
 
        return 0;
     }
-`
+```
 
 Possible property key-value string pairs can be found in engine/manager/include/common.h:
-`
+``` cpp
     #define PROPERTY_KEY_SYNTHESIZER "synthesizer"      ///< property defining which synthesizer to use
     #define PROPERTY_KEY_TEXTANALYZER "tanalyzer"       ///< property defining which text analyzer to use
     #define PROPERTY_KEY_TEXTANALYZER_RULES "trules"    ///< property defining path to a file with text analysis    rules
@@ -50,7 +50,7 @@ Possible property key-value string pairs can be found in engine/manager/include/
     #define PROPERTY_VALUE_FLITE "flite"                ///< property value for flite as text analyzer
     #define PROPERTY_VALUE_INTERNAL "internal"          ///< property value for using the internal text analyzer
     #define PROPERTY_VALUE_HTSENGINE "htsengine"        ///< property value for hts_engine as synthesis engine
-`
+```
 
 Notes:
  - PROPERTY_KEY_SYNTHESIZER defines the synthesizer to use, currently only PROPERTY_VALUE_HTSENGINE for hts_engine.
@@ -81,11 +81,12 @@ The first line is always "MNCL", then the lexicon follows.
 The last lexicon entry is followed by a line containing only "ENDLEX".
 
 The following LTS rules have to be in the form:
-`;; LTS rules 
+```
+;; LTS rules 
 (set! XYZ '
 ... RULES ...
 )
-`
+```
 as produced by several helper tools for [Festival](http://www.cstr.ed.ac.uk/projects/festival/).
 
 ### Text normalization
@@ -95,6 +96,5 @@ Given an unknown language shortcut, the text normalization just passes each word
 
 A good starting point to add a Normalizer for your language is by copying text/internal/src/AustrianGermanNormalizer.cpp and text/internal/include/AustrianGermanNormalizer.h, adapt them for your language and add the call to text/internal/src/Normalizer.cpp.
 But basically you can call any function or method from text/internal/src/Normalizer.cpp, you just have to return the normalized string from Normalizer::Normalize if the language shortcut matches your new language.
-
 
 
