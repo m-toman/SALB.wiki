@@ -1,7 +1,7 @@
 # SALB
 
 ## Usage
-
+``
 ### Command line interface
 
 ### SAPI5 interface
@@ -10,47 +10,46 @@
 
 Code sample:
 `
-[...]
-#include "TTSManager.h"
+    #include "TTSManager.h"
+    
+    using namespace htstts;
+     
+    int main() {
+       std::string input = "Hello world.";
 
-using namespace htstts;
+       FragmentPropertiesPtr properties = std::make_shared<FragmentProperties>();         
+       (*properties)[PROPERTY_KEY_SYNTHESIZER] = PROPERTY_VALUE_HTSENGINE;
+       (*properties)[PROPERTY_KEY_TEXTANALYZER] = PROPERTY_VALUE_AUTOMATIC;  
+       (*properties)[PROPERTY_KEY_TEXTANALYZER_RULES] = "leo.rules";
+       (*properties)[PROPERTY_KEY_VOICE_PATH]  = "leo.htsvoice";
+       (*properties)[PROPERTY_KEY_LANGUAGE]    = "de-at"; 
+       (*properties)[PROPERTY_KEY_VOICE_NAME]  = "Leo";
 
-int main() {
-   std::string input = "Hello world.";
+       // create a text fragment with given input text and properties
+       TextFragmentPtr tf = std::make_shared<TextFragment>(input, properties);
+       TTSResultPtr result = tts.SynthesizeTextFragment(tf);
+       save_result_riff(result, "out.wav");
 
-   FragmentPropertiesPtr properties = std::make_shared<FragmentProperties>();         
-   (*properties)[PROPERTY_KEY_SYNTHESIZER] = PROPERTY_VALUE_HTSENGINE;
-   (*properties)[PROPERTY_KEY_TEXTANALYZER] = PROPERTY_VALUE_AUTOMATIC;  
-   (*properties)[PROPERTY_KEY_TEXTANALYZER_RULES] = "leo.rules";
-   (*properties)[PROPERTY_KEY_VOICE_PATH]  = "leo.htsvoice";
-   (*properties)[PROPERTY_KEY_LANGUAGE]    = "de-at"; 
-   (*properties)[PROPERTY_KEY_VOICE_NAME]  = "Leo";
-
-   // create a text fragment with given input text and properties
-   TextFragmentPtr tf = std::make_shared<TextFragment>(input, properties);
-   TTSResultPtr result = tts.SynthesizeTextFragment(tf);
-   save_result_riff(result, "out.wav");
-
-   return 0;
-}
+       return 0;
+    }
 `
 
 Possible property key-value string pairs can be found in engine/manager/include/common.h:
 `
-#define PROPERTY_KEY_SYNTHESIZER "synthesizer"      ///< property defining which synthesizer to use
-#define PROPERTY_KEY_TEXTANALYZER "tanalyzer"       ///< property defining which text analyzer to use
-#define PROPERTY_KEY_TEXTANALYZER_RULES "trules"    ///< property defining path to a file with text analysis rules
-#define PROPERTY_KEY_LANGUAGE "lang"                ///< property defining the language of the text fragment
-#define PROPERTY_KEY_VOICE_NAME "vName"             ///< property defining the name of the voice to use
-#define PROPERTY_KEY_VOICE_PATH "vPath"             ///< property defining the path to the voice model
-#define PROPERTY_KEY_VOLUME "vol"                   ///< property defining the synthesis volume (0-100)
-#define PROPERTY_KEY_RATE   "rate"                  ///< property defining the synthesis speaking rate (~0.5-2.0)
-#define PROPERTY_KEY_PITCH  "pitch"                 ///< property defining the synthesis pitch (0.0 - no change)
+    #define PROPERTY_KEY_SYNTHESIZER "synthesizer"      ///< property defining which synthesizer to use
+    #define PROPERTY_KEY_TEXTANALYZER "tanalyzer"       ///< property defining which text analyzer to use
+    #define PROPERTY_KEY_TEXTANALYZER_RULES "trules"    ///< property defining path to a file with text analysis    rules
+    #define PROPERTY_KEY_LANGUAGE "lang"                ///< property defining the language of the text fragment
+    #define PROPERTY_KEY_VOICE_NAME "vName"             ///< property defining the name of the voice to use
+    #define PROPERTY_KEY_VOICE_PATH "vPath"             ///< property defining the path to the voice model
+    #define PROPERTY_KEY_VOLUME "vol"                   ///< property defining the synthesis volume (0-100)
+    #define PROPERTY_KEY_RATE   "rate"                  ///< property defining the synthesis speaking rate (~0.5-2.0)
+    #define PROPERTY_KEY_PITCH  "pitch"                 ///< property defining the synthesis pitch (0.0 - no change)
 
-#define PROPERTY_VALUE_AUTOMATIC "automatic"        ///< property value for automatic choices
-#define PROPERTY_VALUE_FLITE "flite"                ///< property value for flite as text analyzer
-#define PROPERTY_VALUE_INTERNAL "internal"          ///< property value for using the internal text analyzer
-#define PROPERTY_VALUE_HTSENGINE "htsengine"        ///< property value for hts_engine as synthesis engine
+    #define PROPERTY_VALUE_AUTOMATIC "automatic"        ///< property value for automatic choices
+    #define PROPERTY_VALUE_FLITE "flite"                ///< property value for flite as text analyzer
+    #define PROPERTY_VALUE_INTERNAL "internal"          ///< property value for using the internal text analyzer
+    #define PROPERTY_VALUE_HTSENGINE "htsengine"        ///< property value for hts_engine as synthesis engine
 `
 
 Notes:
