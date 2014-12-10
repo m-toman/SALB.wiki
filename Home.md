@@ -4,7 +4,11 @@
 
 ### Command line interface
 
+TODO
+
 ### SAPI5 interface
+
+TODO
 
 ### API
 
@@ -96,5 +100,4 @@ Given an unknown language shortcut, the text normalization just passes each word
 
 A good starting point to add a Normalizer for your language is by copying text/internal/src/AustrianGermanNormalizer.cpp and text/internal/include/AustrianGermanNormalizer.h, adapt them for your language and add the call to text/internal/src/Normalizer.cpp.
 But basically you can call any function or method from text/internal/src/Normalizer.cpp, you just have to return the normalized string from Normalizer::Normalize if the language shortcut matches your new language.
-
 
