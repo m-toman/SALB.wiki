@@ -65,7 +65,7 @@ Notes:
 
 ## Creating and using a custom voice
 
-A straightforward approach is to use the "Speaker dependent training demo/English/Normal demo" package at [http://hts.sp.nitech.ac.jp/?Download](http://hts.sp.nitech.ac.jp/?Download).
+A straightforward approach is to use the "Speaker dependent training demo/English/Normal demo" package at [HTS 2.3 alpha](http://hts.sp.nitech.ac.jp/hts-users/spool/2012/msg00393.html), direct download: http://hts.sp.nitech.ac.jp/archives/2.3alpha/HTS-demo_CMU-ARCTIC-SLT.tar.bz2 .
 This results in an htsvoice voice model file that can be used with the SALB system.
 Please note that the phone set for English should be the same as used in the demo package, so it works with the flite text analysis.
 
