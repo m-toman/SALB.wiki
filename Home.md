@@ -2,14 +2,6 @@
 
 ## Usage
 
-### Command line interface
-
-TODO
-
-### SAPI5 interface
-
-TODO
-
 ### API
 
 Code sample:
@@ -20,6 +12,7 @@ using namespace htstts;
  
 int main() {
    std::string input = "Hello world.";
+   TTSManager tts;
 
    FragmentPropertiesPtr properties = std::make_shared<FragmentProperties>();         
    (*properties)[PROPERTY_KEY_SYNTHESIZER] = PROPERTY_VALUE_HTSENGINE;
